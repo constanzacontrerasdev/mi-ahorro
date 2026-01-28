@@ -1,0 +1,54 @@
+<body style="background-color: #1a1a1a; color: white; font-family: sans-serif; text-align: center; padding-top: 50px;">
+
+    <h1 style="color: #00ffcc;">Panel de Ahorro de Constanza</h1>
+    <h2 style="color: #da0e0e;">Meta: $1.200.000 (30 UF)</h2>
+    
+    <h3 id="contador" style="font-size: 40px; color: #ffffff;">Llevas: $0</h3>
+
+    <button onclick="sumarLucas()" style="background-color: #27ae60; color: white; border: none; padding: 20px 40px; border-radius: 10px; font-size: 20px; cursor: pointer; font-weight: bold; margin: 10px;">
+        ¡Ahorrar $5.000! 💰
+    </button>
+
+    <button onclick="restarLucas()" style="background-color: #da0e0e; color: white; border: none; padding: 20px 40px; border-radius: 10px; font-size: 20px; cursor: pointer; font-weight: bold; margin: 10px;">
+        Corregir error (-$5.000) ↩️
+    </button>
+
+    <p id="mensaje" style="margin-top: 20px; color: #aaa;"></p>
+
+    <script>
+        let plataGuardada = 0;
+
+        function actualizarPantalla() {
+            document.getElementById("contador").innerText = "Llevas: $" + plataGuardada.toLocaleString('es-CL');
+        }
+
+        function sumarLucas() {
+            plataGuardada = plataGuardada + 5000;
+            actualizarPantalla();
+            
+            if (plataGuardada >= 50000) {
+                document.getElementById("mensaje").innerText = "¡Sigue así! Ya empezaste el camino a tu casa propia 🏠";
+                document.getElementById("mensaje").style.color = "#00ffcc";
+            }
+        }
+
+        // NUEVA FUNCIÓN: Para restar
+        function restarLucas() {
+            // Solo restamos si hay plata (para no quedar en negativo)
+            if (plataGuardada >= 5000) {
+                plataGuardada = plataGuardada - 5000;
+                actualizarPantalla();
+            } else {
+                alert("No tienes ahorros para restar");
+            }
+            
+            // Si al restar bajamos de 50.000, quitamos el mensaje
+            if (plataGuardada < 50000) {
+                document.getElementById("mensaje").innerText = "";
+            }
+        }
+    </script>
+
+</body>
+
+
